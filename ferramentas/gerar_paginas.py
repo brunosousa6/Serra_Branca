@@ -1,10 +1,13 @@
 """Gera as páginas HTML do site. Uso: py ferramentas/gerar_paginas.py (requer Pillow)."""
 import json
 import os
+import subprocess
+import sys
 from html import escape
 from PIL import Image
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+DOMAIN = 'https://serrabrancahvac.com.br'
 PHONE = '5511948553404'
 EMAIL = 'diego.serrabrancaar@gmail.com'
 WA = f'https://wa.me/{PHONE}?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Serra%20Branca%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.'
@@ -338,14 +341,14 @@ def render(path, p):
     robots = 'noindex' if p.get('noindex') else 'index,follow,max-image-preview:large'
     t, d = escape(p['title'], quote=True), escape(p['desc'], quote=True)
     serv = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in SERV.values())
-    flt = '' if p.get('nofloat') else f'\n<a class="whatsapp-float" href="{WA}" {EXT}>WhatsApp</a>'
+    flt = '' if p.get('nofloat') else f'\n<div class="dock"><a class="dock-quote" href="{quote()}">Pedir orçamento</a><a class="dock-wa" href="{WA}" {EXT}>WhatsApp</a></div>'
     font = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap'
     logo = img('logo-serra-branca', 'Serra Branca Ar Condicionado').replace('loading="lazy" ', '')
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{t}</title>
 <meta name="description" content="{d}">
 <meta name="robots" content="{robots}">
@@ -361,9 +364,9 @@ def render(path, p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{font}">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/script.js?v=4" defer></script>{ld}
+<script src="/assets/script.js?v=5" defer></script>{ld}
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -394,3 +397,6 @@ for path, p in PAGES.items():
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, 'w', encoding='utf-8', newline='\n').write(render(path, p))
     print(f, len(p['title']), len(p['desc']))
+
+# URLs canônicas, sitemap, robots e imagem de compartilhamento.
+subprocess.run([sys.executable, 'configure_domain.py', DOMAIN], check=True)

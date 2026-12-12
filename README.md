@@ -10,7 +10,7 @@ Site estático (HTML, CSS e JavaScript puro), sem etapa de build.
 - `assets/img/og-serra-branca.jpg`: imagem exibida ao compartilhar o link.
 - `materiais-originais-gerados/`: arquivos de origem (logo, ilustrações e fotos extraídas do PDF). Não é usado pelo site.
 
-Os textos, o cabeçalho e o rodapé ficam em `ferramentas/gerar_paginas.py`. Edite esse arquivo e rode `py ferramentas/gerar_paginas.py` (requer `py -m pip install pillow`) para atualizar todas as páginas de uma vez. O HTML gerado é o que vai para a hospedagem. Se já tiver configurado o domínio, rode `configure_domain.py` de novo depois.
+Os textos, o cabeçalho e o rodapé ficam em `ferramentas/gerar_paginas.py`. Edite esse arquivo e rode `py ferramentas/gerar_paginas.py` (requer `py -m pip install pillow`) para atualizar todas as páginas de uma vez. O HTML gerado é o que vai para a hospedagem. O domínio fica na variável `DOMAIN` do mesmo arquivo.
 
 O formulário de `contato/` monta a mensagem no navegador e abre o WhatsApp ou o e-mail. Nenhum dado é armazenado. Os links `?servico=dutos|clima|exaustao|manutencao` já selecionam o serviço.
 
@@ -39,13 +39,7 @@ Envie o **conteúdo desta pasta** para Cloudflare Pages (upload direto ou GitHub
 3. Build command: vazio. Build output directory: `/`.
 4. Publique na raiz do domínio: os caminhos `/assets/...` não funcionam em subpasta (por exemplo, GitHub Pages em `/Serra_Branca/`).
 
-Antes de publicar com domínio próprio, execute:
-
-```bash
-python configure_domain.py https://www.SEU-DOMINIO.com.br
-```
-
-Isso ajusta URLs canônicas, sitemap e robots.txt conforme o domínio real.
+O domínio já configurado é `https://serrabrancahvac.com.br`. Depois do primeiro deploy, adicione-o em **Custom domains** no projeto Pages. Para trocar o domínio, altere `DOMAIN` em `ferramentas/gerar_paginas.py` e rode o gerador.
 
 ## Checklist antes da divulgação
 

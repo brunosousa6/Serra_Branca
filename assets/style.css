@@ -154,9 +154,11 @@ p:last-child{margin-bottom:0}
 .footer li a:hover{color:var(--petrol);text-decoration:underline}
 .footer .brand{display:inline-block;margin-bottom:18px}
 .footer small{display:block;margin-top:44px;padding-top:20px;border-top:1px solid var(--steel);font-size:.9rem;color:var(--muted)}
-.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:15;display:inline-flex;align-items:center;min-height:50px;padding:12px 22px;border-radius:4px;background:var(--green);color:#fff;font-weight:650;text-decoration:none;box-shadow:0 4px 14px rgba(11,37,48,.28)}
-.whatsapp-float:hover{background:#0d5a3d}
-
+.dock{position:fixed;right:20px;bottom:20px;z-index:15}
+.dock a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border-radius:4px;font-weight:650;text-decoration:none}
+.dock-wa{background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(11,37,48,.28)}
+.dock-wa:hover{background:#0d5a3d}
+.dock .dock-quote{display:none}
 @media(max-width:960px){
   .index-row{grid-template-columns:minmax(0,240px) minmax(0,1fr)}
   .index-row>:nth-child(3){grid-column:2;margin-top:-28px}
@@ -179,19 +181,48 @@ p:last-child{margin-bottom:0}
   .hero-media{margin-right:0}
   .works{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
 }
-@media(max-width:560px){
+@media(max-width:600px){
+  :root{--cut:18px;--section:56px}
   body{font-size:1rem}
-  :root{--cut:18px}
-  .works,.places,.form,.footer-grid{grid-template-columns:minmax(0,1fr)}
-  .works.tall{grid-template-columns:minmax(0,270px)}
-  .index-row{grid-template-columns:minmax(0,1fr);gap:18px}
-  .index-row>:nth-child(3){grid-column:1;margin-top:-6px}
-  .materials{gap:36px 20px}
-  .materials svg{width:104px;height:104px;margin-bottom:14px}
+  .places,.form,.footer-grid{grid-template-columns:minmax(0,1fr)}
+  .footer-grid>:first-child p{max-width:none}
   .actions .btn{flex:1 1 100%}
-  .whatsapp-float{right:12px;bottom:12px;min-height:44px;padding:8px 14px;font-size:.94rem}
-  .hero .actions .btn{flex:1 1 0;padding-inline:12px}
+  .hero .actions .btn{flex:1 1 auto;padding-inline:14px;white-space:nowrap}
   .hero .lead{font-size:1.05rem}
+  .hero-grid{padding-block:32px 40px;gap:28px}
+  .hero-media{--cut:36px}
+  .hero-media img{height:auto;aspect-ratio:4/3}
+
+  /* Fotos: carrossel de arrastar, com a próxima foto aparecendo na borda */
+  .works,.works.tall{display:flex;justify-content:flex-start;gap:14px;margin-inline:-20px;padding:0 20px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--teal) var(--steel)}
+  .works li{flex:0 0 min(80%,320px);scroll-snap-align:start}
+  .works.tall li{flex-basis:min(66%,260px)}
+  .more{margin-top:24px}
+  .more .btn{width:100%}
+
+  /* Serviços e materiais em linhas compactas */
+  .index-row{grid-template-columns:112px minmax(0,1fr);gap:4px 16px;align-items:start;padding-block:22px}
+  .index-row>:first-child{grid-row:1/3}
+  .index-row>:nth-child(3){grid-column:2;margin-top:0}
+  .index-row{--cut:12px}
+  .index-row img{aspect-ratio:1}
+  .index-row .note{font-size:.8rem}
+  .index-row h3{font-size:1.2rem}
+  .index-row p{margin-bottom:.4em}
+  .index-row p a{display:inline-block;padding-block:8px}
+  .materials{grid-template-columns:minmax(0,1fr);gap:0}
+  .materials div{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:20px;padding-block:20px;border-top:1px solid #294854}
+  .materials svg{grid-row:1/3;width:72px;height:72px;margin:0}
+  .materials dt{margin-bottom:4px}
+
+  .steps li{grid-template-columns:48px 1fr;gap:16px;padding-block:18px}
+  .form{gap:16px}
+
+  /* Barra fixa de contato */
+  .dock{inset:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--steel)}
+  .dock a,.dock .dock-quote{display:flex;min-height:48px;padding:8px clamp(12px,5vw,28px);white-space:nowrap;box-shadow:none}
+  .dock .dock-quote{background:var(--amber);color:var(--ink)}
+  .footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-@media print{.site-header,.whatsapp-float,.cta{display:none}}
+@media print{.site-header,.dock,.cta{display:none}}
