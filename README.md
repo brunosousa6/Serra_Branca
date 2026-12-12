@@ -10,7 +10,7 @@ Site estático (HTML, CSS e JavaScript puro), sem etapa de build.
 - `assets/img/og-serra-branca.jpg`: imagem exibida ao compartilhar o link.
 - `materiais-originais-gerados/`: arquivos de origem (logo, ilustrações e fotos extraídas do PDF). Não é usado pelo site.
 
-O cabeçalho e o rodapé se repetem em cada página: ao mudar um link, altere todas.
+Os textos, o cabeçalho e o rodapé ficam em `ferramentas/gerar_paginas.py`. Edite esse arquivo e rode `py ferramentas/gerar_paginas.py` (requer `py -m pip install pillow`) para atualizar todas as páginas de uma vez. O HTML gerado é o que vai para a hospedagem. Se já tiver configurado o domínio, rode `configure_domain.py` de novo depois.
 
 O formulário de `contato/` monta a mensagem no navegador e abre o WhatsApp ou o e-mail. Nenhum dado é armazenado. Os links `?servico=dutos|clima|exaustao|manutencao` já selecionam o serviço.
 
