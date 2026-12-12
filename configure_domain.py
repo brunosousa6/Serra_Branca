@@ -16,7 +16,8 @@ if parsed.scheme != 'https' or not parsed.netloc or parsed.path not in ('', '/')
 paths = [
     '/', '/servicos/', '/servicos/fabricacao-instalacao-dutos/',
     '/servicos/climatizacao-comercial-industrial/',
-    '/servicos/ventilacao-exaustao/', '/projetos/', '/sobre/', '/contato/'
+    '/servicos/ventilacao-exaustao/', '/servicos/manutencao/',
+    '/projetos/', '/sobre/', '/contato/'
 ]
 for path in paths:
     file_path = ROOT / path.lstrip('/') / 'index.html' if path != '/' else ROOT / 'index.html'
@@ -25,6 +26,11 @@ for path in paths:
     content = re.sub(r"<link\b(?=[^>]*\brel=['\"]canonical['\"])[^>]*>", '', content, flags=re.I)
     content = re.sub(r"<meta\b(?=[^>]*\bproperty=['\"]og:url['\"])[^>]*>", '', content, flags=re.I)
     full_url = escape(base + path, quote=True)
+    # Redes sociais exigem URL absoluta na imagem de compartilhamento.
+    content = re.sub(
+        r'(<meta property="og:image" content=")[^"]*(")',
+        lambda m: m.group(1) + escape(base, quote=True) + '/assets/img/og-serra-branca.jpg' + m.group(2), content
+    )
     content = content.replace(
         '</head>',
         f'<link rel="canonical" href="{full_url}"><meta property="og:url" content="{full_url}"></head>'
@@ -32,6 +38,8 @@ for path in paths:
     if path == '/':
         def update_schema(match):
             schema = json.loads(match.group(2))
+            if schema.get('@type') != 'HVACBusiness':
+                return match.group(0)
             schema['url'] = base + '/'
             schema['image'] = base + '/assets/img/hvac-industrial-hero.webp'
             schema['logo'] = base + '/assets/img/logo-serra-branca.webp'

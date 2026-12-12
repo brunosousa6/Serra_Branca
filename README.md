@@ -1,18 +1,20 @@
-# Serra Branca Ar Condicionado — Site institucional (versão HVAC)
+# Serra Branca Ar Condicionado: site institucional
 
-**Projeto pronto para hospedar como site estático** com 8 páginas, layout responsivo e SEO inicial.
+Site estático (HTML, CSS e JavaScript puro), sem etapa de build.
 
-## Conteúdo entregue
+## Estrutura
 
-- Marca modernizada: `assets/img/logo-serra-branca.webp` (otimizada para site) e `materiais-originais-gerados/logo-serra-branca.png` (PNG em alta resolução). A pasta de originais tambem contem `logo-serra-branca-opcao-inicial.png` como alternativa de design; a logo final refinada e a aplicada no site.
-- 3 fotografias **ilustrativas geradas digitalmente**: galpão com HVAC, equipe de instalação e sistemas de ventilação/exaustão.
-- 9 fotografias **do portfólio da Serra Branca** preservadas do pacote original.
-- Imagens web otimizadas em `.webp` e originais gerados em `.png` para outras peças.
-- Identidade aplicada ao cabeçalho/rodapé em todas as páginas; hero e páginas de serviços atualizados.
-- Página de ar-condicionado industrial e HVAC focada em buscas relevantes de Curitiba.
-- Botões de orçamento com WhatsApp e galeria com fotos reais.
+- `index.html`, `servicos/` (4 serviços), `projetos/`, `sobre/`, `contato/` e `404.html`.
+- `assets/img/obras/`: 9 fotos reais do portfólio, recortadas para remover a moldura do PDF.
+- `assets/img/hvac-*.webp`: 3 imagens ilustrativas geradas digitalmente, sempre com a legenda "Imagem ilustrativa".
+- `assets/img/og-serra-branca.jpg`: imagem exibida ao compartilhar o link.
+- `materiais-originais-gerados/`: arquivos de origem (logo, ilustrações e fotos extraídas do PDF). Não é usado pelo site.
 
-**IMPORTANTE:** as imagens geradas por IA são apenas ilustrativas e foram identificadas como tal nas páginas. Não as apresente como obras executadas pela Serra Branca. As 9 imagens `.webp` originais pertencem ao portfólio apresentado pelo usuário (extraídas de um PDF; qualidade limitada); substitua por fotos originais de alta resolução quando disponíveis.
+O cabeçalho e o rodapé se repetem em cada página: ao mudar um link, altere todas.
+
+O formulário de `contato/` monta a mensagem no navegador e abre o WhatsApp ou o e-mail. Nenhum dado é armazenado. Os links `?servico=dutos|clima|exaustao|manutencao` já selecionam o serviço.
+
+**Importante:** nunca apresente as imagens ilustrativas como obras executadas.
 
 ## Visualizar localmente
 
