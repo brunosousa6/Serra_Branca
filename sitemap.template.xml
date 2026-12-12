@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{SITE_URL}}/</loc></url>
+  <url><loc>{{SITE_URL}}/servicos/</loc></url>
+  <url><loc>{{SITE_URL}}/servicos/fabricacao-instalacao-dutos/</loc></url>
+  <url><loc>{{SITE_URL}}/servicos/climatizacao-comercial-industrial/</loc></url>
+  <url><loc>{{SITE_URL}}/servicos/ventilacao-exaustao/</loc></url>
+  <url><loc>{{SITE_URL}}/projetos/</loc></url>
+  <url><loc>{{SITE_URL}}/sobre/</loc></url>
+  <url><loc>{{SITE_URL}}/contato/</loc></url>
+</urlset>
