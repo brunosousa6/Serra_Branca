@@ -14,7 +14,7 @@
 .hero-content{padding-right:38px}
 .hero h1{font-size:clamp(2.9rem,5.35vw,5.65rem)}
 .hero-photo:after{background:linear-gradient(90deg,#e5f0f2 0%,rgba(229,240,242,0) 25%),linear-gradient(0deg,rgba(8,32,45,.3),transparent 45%)}
-.photo-tag{box-shadow:0 10px 24px #0015}
+.photo-tag{box-shadow:0 10px 24px #0015;top:28px;bottom:auto}
 .card-media{position:relative;overflow:hidden}
 .card-media img{height:238px;width:100%;object-fit:cover}
 .illustration-note{position:absolute;bottom:11px;left:12px;background:rgba(4,37,48,.82);color:#fff;font-size:.7rem;letter-spacing:.02em;padding:6px 9px;border-radius:7px;line-height:1}
@@ -32,4 +32,4 @@
 .section-feature .feature-copy h2{font-size:clamp(2rem,3.5vw,3.3rem)}
 @media(max-width:1050px){.nav{gap:17px;font-size:.86rem}.nav .btn{padding:12px 13px;font-size:.82rem}.brand-image{width:190px}}
 @media(max-width:850px){.header-inner{min-height:75px}.brand-image{width:180px}.feature-photo img,.section-feature .feature-photo img{height:360px}.section-feature .feature-layout{gap:30px}.hero-content{padding-right:0}}
-@media(max-width:600px){.brand-image{width:165px}.footer .brand-image{width:215px}.feature-photo img,.section-feature .feature-photo img{height:260px}.hero h1{font-size:2.55rem}.photo-tag{font-size:.72rem;bottom:12px;right:12px}}
+@media(max-width:600px){.brand-image{width:165px}.footer .brand-image{width:215px}.feature-photo img,.section-feature .feature-photo img{height:260px}.hero h1{font-size:2.55rem}.photo-tag{font-size:.72rem;top:12px;right:12px}}

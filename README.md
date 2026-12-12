@@ -19,14 +19,23 @@
 Abra um terminal dentro desta pasta e execute:
 
 ```bash
-python -m http.server 8000
+py -m http.server 8000
 ```
+
+Se `py` não estiver disponível, use `python -m http.server 8000`. Para encerrar, pressione `Ctrl+C`.
 
 Acesse `http://localhost:8000`. Não basta abrir `index.html` diretamente em todas as hospedagens: o site usa caminhos absolutos `/assets/...`.
 
 ## Publicar
 
 Envie o **conteúdo desta pasta** para Cloudflare Pages (upload direto ou GitHub), Netlify ou serviço de hospedagem estática. Build: nenhum. Pasta de saída: raiz `/`. O diretório `materiais-originais-gerados/` é de apoio e pode ser excluído do upload de produção (mas está no pacote para uso posterior).
+
+### Cloudflare Pages via GitHub
+
+1. Em **Workers & Pages**, crie um projeto Pages conectado ao repositório `brunosousa6/Serra_Branca`.
+2. Branch de produção: `main`. Framework preset: nenhum.
+3. Build command: vazio. Build output directory: `/`.
+4. Publique na raiz do domínio: os caminhos `/assets/...` não funcionam em subpasta (por exemplo, GitHub Pages em `/Serra_Branca/`).
 
 Antes de publicar com domínio próprio, execute:
 
