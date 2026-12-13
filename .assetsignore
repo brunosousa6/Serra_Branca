@@ -1,0 +1,18 @@
+# Arquivos que o Cloudflare Workers não deve publicar (mesma sintaxe do .gitignore)
+.git
+.gitignore
+.assetsignore
+.claude
+.wrangler
+node_modules
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+configure_domain.py
+sitemap.template.xml
+ferramentas
+materiais-originais-gerados
+*.zip
