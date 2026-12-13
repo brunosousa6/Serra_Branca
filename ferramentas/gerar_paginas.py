@@ -11,6 +11,7 @@ DOMAIN = 'https://serrabrancahvac.com.br'
 PHONE = '5511948553404'
 EMAIL = 'diego.serrabrancaar@gmail.com'
 WA = f'https://wa.me/{PHONE}?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Serra%20Branca%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.'
+HERO = 'hvac-industrial-hero-v2'  # fallback até a homologação: 'hvac-industrial-hero'
 EXT = 'target="_blank" rel="noopener noreferrer"'
 
 SERV = {
@@ -56,33 +57,61 @@ def service_ld(name, desc):
 def cta(title, text, key=''):
     return f'''<section class="cta on-dark"><div class="wrap">
 <div class="copy"><h2>{title}</h2><p>{text}</p></div>
-<div class="actions"><a class="btn btn-amber" href="{quote(key)}">Pedir orçamento</a><a class="btn btn-line" href="{WA}" {EXT}>Chamar no WhatsApp</a></div>
+<div class="actions"><a class="btn btn-amber" href="{quote(key)}">Solicitar orçamento</a><a class="btn btn-line" href="{WA}" {EXT}>Chamar no WhatsApp</a></div>
 </div></section>'''
 
 
 def head(title, lead, crumbs, photo=None):
     trail = ''.join(f'<li><a href="{u}">{t}</a></li>' if u else f'<li aria-current="page">{t}</li>' for u, t in crumbs)
     pic = f'<figure class="photo">{photo}</figure>' if photo else ''
-    return f'''<section class="page-head{' with-photo' if photo else ''}"><div class="wrap"><div>
+    return f'''<section class="page-head on-dark{' with-photo' if photo else ''}"><div class="wrap"><div>
 <nav class="crumbs" aria-label="Você está em"><ol><li><a href="/">Início</a></li>{trail}</ol></nav>
 <h1>{title}</h1><p class="lead">{lead}</p></div>{pic}</div></section>'''
 
 
-def work(name, title, text, alt):
-    return f'<li><figure>{img("obras/" + name, alt, "oct")}<figcaption><strong>{title}</strong>{text}</figcaption></figure></li>'
-
-
-W = {
-    'plataformas': work('instalacao-plataformas', 'Rede principal em galpão', 'Montagem em altura, com plataformas elevatórias.', 'Equipe em plataformas elevatórias amarelas instalando duto sob o telhado de um galpão'),
-    'octogonais': work('dutos-octogonais', 'Dutos octogonais', 'Trechos retos e derivações prontos para subir.', 'Dutos octogonais metálicos alinhados no piso de uma obra, com uma derivação em primeiro plano'),
-    'galpao': work('duto-galpao', 'Distribuição de ar em atacado', 'Duas linhas de duto sobre a área de estoque.', 'Duas linhas de dutos no teto de um galpão com pallets e trabalhador em plataforma elevatória'),
-    'cozinha': work('coifa-cozinha', 'Exaustão em cozinha profissional', 'Coifa em inox sobre a linha de cocção.', 'Coifa de aço inox sobre fogões e fritadeiras em cozinha profissional'),
-    'interior': work('duto-octogonal-interior', 'Interior do duto octogonal', 'Vista das juntas internas entre os painéis.', 'Vista interna de duto octogonal mostrando as juntas entre os painéis'),
-    'linha': work('coifa-linha-producao', 'Coifa em linha de produção', 'Inox ao longo de uma cozinha industrial.', 'Coifa contínua de aço inox ao longo de uma cozinha industrial'),
-    'hospital': work('centro-cirurgico', 'Sala cirúrgica', 'Instalação em ambiente hospitalar.', 'Sala cirúrgica com mesa, focos de luz e painéis no teto'),
-    'externo': work('duto-externo', 'Duto externo', 'Conjunto na cor da fachada do prédio.', 'Duto vermelho com curva instalado no lado externo de um prédio metálico'),
-    'mezanino': work('duto-mezanino', 'Subida por mezanino', 'Curvas em chapa até a estrutura do telhado.', 'Duto metálico com curvas subindo de um mezanino técnico até o telhado'),
+# Fotos reais do portfólio. Publique só o que a foto mostra ou a empresa confirmou.
+# chave: (arquivo, título, descrição, tipo de instalação, texto alternativo)
+OBRAS = {
+    'plataformas': ('instalacao-plataformas', 'Rede principal em galpão', 'Montagem em altura, com plataformas elevatórias.', 'Rede de dutos', 'Equipe em plataformas elevatórias amarelas instalando duto sob o telhado de um galpão'),
+    'galpao': ('duto-galpao', 'Distribuição de ar em atacado', 'Duas linhas de duto sobre a área de estoque.', 'Rede de dutos', 'Duas linhas de dutos no teto de um galpão com pallets e trabalhador em plataforma elevatória'),
+    'mezanino': ('duto-mezanino', 'Subida por mezanino', 'Curvas em chapa até o telhado.', 'Rede de dutos', 'Duto metálico com curvas subindo de um mezanino técnico até o telhado'),
+    'cozinha': ('coifa-cozinha', 'Cozinha profissional', 'Coifa em inox sobre a linha de cocção.', 'Exaustão', 'Coifa de aço inox sobre fogões e fritadeiras em cozinha profissional'),
+    'linha': ('coifa-linha-producao', 'Cozinha industrial', 'Coifa em inox ao longo da linha.', 'Exaustão', 'Coifa contínua de aço inox ao longo de uma cozinha industrial'),
+    'hospital': ('centro-cirurgico', 'Sala cirúrgica', 'Instalação em ambiente hospitalar.', 'Climatização', 'Sala cirúrgica com mesa, focos de luz e painéis no teto'),
+    'octogonais': ('dutos-octogonais', 'Dutos octogonais', 'Trechos retos e derivações prontos para subir.', 'Fabricação', 'Dutos octogonais metálicos alinhados no piso de uma obra, com uma derivação em primeiro plano'),
+    'interior': ('duto-octogonal-interior', 'Interior do duto octogonal', 'Juntas internas entre os painéis.', 'Fabricação', 'Vista interna de duto octogonal mostrando as juntas entre os painéis'),
+    'externo': ('duto-externo', 'Duto externo', 'Conjunto na cor da fachada.', 'Trecho externo', 'Duto vermelho com curva instalado no lado externo de um prédio metálico'),
 }
+
+
+def gallery(*keys):
+    """Fileira justificada: fotos inteiras, mesma altura, sem ampliar além do tamanho nativo."""
+    items, total = [], 0
+    for k in keys:
+        f, title, text, kind, alt = OBRAS[k]
+        w, h = Image.open(f'./assets/img/obras/{f}.webp').size
+        r = round(w / h, 3)
+        total += r
+        items.append(f'<li style="--r:{r}"><figure>{img("obras/" + f, alt, "oct")}<figcaption><span class="kind">{kind}</span><strong>{title}</strong>{text}</figcaption></figure></li>')
+    width = min(1200, round(total * 300 + 24 * (len(keys) - 1)))
+    return f'<ul class="works" style="--w:{width}px" tabindex="0" aria-label="Fotos de obras">' + ''.join(items) + '</ul>'
+
+
+# Estudos de caso: preencha apenas com dados confirmados pela empresa e mude 'confirmado' para True.
+# Enquanto não houver nenhum confirmado, a seção não aparece no site.
+ESTUDOS = [
+    {'confirmado': False, 'titulo': '', 'obra': 'plataformas', 'desafio': '', 'solucao': '', 'resultado': ''},
+]
+
+
+def case_studies():
+    ready = [e for e in ESTUDOS if e['confirmado']]
+    if not ready:
+        return ''
+    out = ''.join(f'''<article class="case"><figure class="photo">{img("obras/" + OBRAS[e["obra"]][0], OBRAS[e["obra"]][4], "oct")}</figure>
+<div><h3>{e["titulo"]}</h3><dl class="rows"><div><dt>Desafio</dt><dd>{e["desafio"]}</dd></div><div><dt>Solução</dt><dd>{e["solucao"]}</dd></div><div><dt>Resultado</dt><dd>{e["resultado"]}</dd></div></dl></div></article>''' for e in ready)
+    return f'<section class="section"><div class="wrap"><div class="section-head"><h2>Estudos de caso</h2></div>{out}</div></section>'
+
 
 SVG = {
     'galv': '<svg viewBox="0 0 150 150" fill="none" aria-hidden="true"><rect x="30" y="38" width="90" height="74" stroke="#c9d8dd" stroke-width="4"/><path d="M18 38h12M120 38h12M18 112h12M120 112h12M30 26v12M120 26v12M30 112v12M120 112v12" stroke="#c9d8dd" stroke-width="4"/><path d="M30 38l90 74M120 38l-90 74" stroke="#4d7482" stroke-width="1.5"/></svg>',
@@ -98,19 +127,38 @@ MATERIALS = f'''<dl class="materials">
 </dl>'''
 
 
-def row(key, pic, text, extra, note=''):
-    url, name = SERV[key]
-    n = f'<span class="note">{note}</span>' if note else ''
-    return f'<article class="index-row"><div>{pic}{n}</div><div><h3><a href="{url}">{name}</a></h3></div><div><p>{text}</p><p><a href="{url}">{extra}</a></p></div></article>'
-
-
 ILU = 'Imagem ilustrativa'
-ROWS = '<div class="index">\n' + '\n'.join([
-    row('dutos', img('obras/dutos-octogonais', 'Dutos octogonais prontos para instalação', 'oct'), 'Dutos em chapa galvanizada, chapa preta, inox e MPU, feitos conforme o projeto e montados na obra.', 'Ver materiais e aplicações'),
-    row('clima', img('hvac-instalacao-industrial', 'Ilustração de equipe instalando sistema de ar-condicionado industrial', 'oct', '(max-width:560px) 100vw, 300px'), 'Instalação de sistemas centrais para indústrias, galpões e espaços comerciais, com a rede de dutos incluída.', 'Ver climatização industrial', ILU),
-    row('exaustao', img('obras/coifa-cozinha', 'Coifa de inox em cozinha profissional', 'oct'), 'Redes para retirar calor, fumaça e gordura, e para renovar o ar de cozinhas, áreas de produção e galpões.', 'Ver ventilação e exaustão'),
-    row('manutencao', img('obras/duto-galpao', 'Linhas de duto em galpão de atacado', 'oct'), 'Manutenção e reparo de equipamentos de refrigeração, ventilação e ar-condicionado de uso comercial e industrial.', 'Ver manutenção'),
-]) + '\n</div>'
+
+
+def solution(key, pic, text):
+    url, name = SERV[key]
+    return f'<li>{pic}<div><h3><a href="{url}">{name}</a></h3><p>{text}</p></div></li>'
+
+
+SOLUTIONS = f'''<div class="solutions">
+<article class="lead-solution"><figure class="photo">{img('hvac-instalacao-industrial', 'Ilustração de equipe instalando sistema de ar-condicionado industrial', 'oct', '(max-width:960px) 100vw, 640px')}<figcaption class="note">{ILU}</figcaption></figure>
+<h3><a href="{SERV['clima'][0]}">{SERV['clima'][1]}</a></h3>
+<p>Instalação de sistemas centrais para indústrias, galpões e espaços comerciais. Equipamento e rede de dutos são tratados como um conjunto, do insuflamento ao retorno.</p>
+<p><a class="btn btn-line" href="{SERV['clima'][0]}">Ver climatização industrial</a></p></article>
+<ul class="solution-list">
+{solution('dutos', img('obras/dutos-octogonais', 'Dutos octogonais prontos para instalação', 'oct'), 'Chapa galvanizada, chapa preta, inox e MPU, conforme o projeto e montados na obra.')}
+{solution('exaustao', img('obras/coifa-cozinha', 'Coifa de inox em cozinha profissional', 'oct'), 'Redes e coifas para retirar calor, fumaça e gordura e renovar o ar.')}
+{solution('manutencao', img('obras/duto-galpao', 'Linhas de duto em galpão de atacado', 'oct'), 'Manutenção e reparo de ar-condicionado, refrigeração e ventilação de uso comercial e industrial.')}
+</ul></div>'''
+
+APPLICATIONS = '''<dl class="rows">
+<div><dt>Indústrias</dt><dd>Calor de máquinas e renovação do ar. Climatização e exaustão precisam trabalhar juntas.</dd></div>
+<div><dt>Centros de distribuição</dt><dd>Pé-direito alto e grandes vãos. O ar precisa chegar até onde as pessoas trabalham.</dd></div>
+<div><dt>Cozinhas profissionais</dt><dd>Calor, fumaça e gordura. Coifa e duto precisam resistir à temperatura e permitir limpeza.</dd></div>
+<div><dt>Ambientes comerciais</dt><dd>Conforto para o público, com a rede de dutos aparente integrada à estrutura do telhado.</dd></div>
+<div><dt>Ambientes hospitalares</dt><dd>O ar faz parte do controle do ambiente. A instalação segue o que o projeto define para cada sala.</dd></div>
+</dl>'''
+
+FACTS = '''<section class="facts on-dark" aria-label="Diferenciais"><div class="wrap"><ul>
+<li><strong>Desde 2018</strong>Empresa de Curitiba, no Paraná</li>
+<li><strong>Fabricação de dutos</strong>Galvanizada, chapa preta, inox e MPU</li>
+<li><strong>Instalações industriais e comerciais</strong>Galpões, cozinhas e ambiente hospitalar</li>
+</ul></div></section>'''
 
 STEPS = '''<ol class="steps">
 <li><div><h3>Você descreve a obra</h3><p>Cidade, tipo de ambiente, medidas e prazo. Fotos e desenhos ajudam muito.</p></div></li>
@@ -137,61 +185,57 @@ home_ld = {'@context': 'https://schema.org', '@type': 'HVACBusiness', 'name': 'S
            'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Serviços', 'itemListElement': [
                {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n}} for _, n in SERV.values()]}}
 PAGES['/'] = dict(
-    title='Dutos e Ar-Condicionado Industrial em Curitiba | Serra Branca',
-    desc='Fabricação e instalação de dutos, ar-condicionado industrial, ventilação e exaustão em Curitiba. Veja obras reais e peça seu orçamento à Serra Branca.',
+    title='Climatização Industrial e HVAC em Curitiba | Serra Branca',
+    desc='Ar-condicionado industrial, ventilação, exaustão e fabricação de dutos para indústrias, galpões e comércio em Curitiba. Veja obras reais e solicite orçamento.',
     ld=[home_ld, faq_ld(home_faq)],
-    body=f'''<section class="hero on-dark"><div class="wrap hero-grid">
-<div><h1>Dutos e climatização industrial, da chapa à obra pronta.</h1>
-<p class="lead">A Serra Branca fabrica e instala dutos, monta sistemas centrais de ar-condicionado e executa ventilação e exaustão para indústrias, galpões, cozinhas e ambientes hospitalares. Em Curitiba desde 2018.</p>
-<div class="actions"><a class="btn btn-amber" href="{quote()}">Pedir orçamento</a><a class="btn btn-line" href="/projetos/">Ver obras</a></div></div>
-<div class="hero-media">{img('hvac-industrial-hero', 'Ilustração de galpão industrial com dutos metálicos no teto', 'oct', '(max-width:860px) 100vw, 52vw', True)}<span class="note">{ILU}</span></div>
-</div></section>
+    body=f'''<section class="hero on-dark">
+<picture><source media="(max-width:860px)" srcset="/assets/img/{HERO}-836.webp" width="836" height="470">
+<img class="hero-img" src="/assets/img/{HERO}.webp" width="1672" height="941" alt="Ilustração de central de climatização industrial com dutos metálicos de grande porte" fetchpriority="high"></picture>
+<div class="wrap hero-copy"><h1>Climatização industrial e HVAC. <span>Da fabricação dos dutos à instalação.</span></h1>
+<p class="lead">Soluções em ar-condicionado industrial, ventilação, exaustão e fabricação de dutos para indústrias, galpões e ambientes comerciais. Serra Branca, em Curitiba desde 2018.</p>
+<div class="actions"><a class="btn btn-amber" href="{quote()}">Solicitar orçamento</a><a class="btn btn-line" href="/projetos/">Conhecer nossas obras</a></div></div>
+<span class="note hero-note">{ILU}</span>
+</section>
+{FACTS}
 <section class="section"><div class="wrap">
-<div class="section-head"><h2>Obras reais, do galpão ao centro cirúrgico</h2><p class="lead">Estas fotos são do portfólio da Serra Branca: dutos que fabricamos e instalações que fizemos.</p></div>
-<ul class="works">{W['plataformas']}{W['octogonais']}{W['galpao']}{W['cozinha']}{W['hospital']}{W['interior']}</ul>
-<p class="more"><a class="btn btn-line" href="/projetos/">Ver todas as obras</a></p>
-</div></section>
-<section class="section mist"><div class="wrap">
-<div class="section-head"><h2>O que fazemos</h2><p class="lead">Um só fornecedor para fabricar o duto, instalar o sistema e cuidar dele depois.</p></div>
-{ROWS}
+<div class="section-head"><h2>Um só fornecedor para o sistema inteiro</h2><p class="lead">Fabricamos o duto, instalamos a climatização e a exaustão e cuidamos do sistema depois.</p></div>
+{SOLUTIONS}
 </div></section>
 <section class="section dark on-dark"><div class="wrap">
+<div class="section-head wide"><div><h2>Obras reais, do galpão ao centro cirúrgico</h2><p class="lead">Fotos do portfólio da Serra Branca: dutos que fabricamos e instalações que fizemos.</p></div><a class="btn btn-line" href="/projetos/">Ver todas as obras</a></div>
+{gallery('octogonais', 'galpao', 'hospital')}
+{gallery('externo', 'plataformas', 'cozinha')}
+</div></section>
+<section class="section mist"><div class="wrap split"><div class="prose stick"><h2>Onde atuamos</h2><p>O mesmo duto não serve para um estoque e para uma fritadeira. Cada ambiente cobra uma coisa do ar.</p></div>{APPLICATIONS}</div></section>
+<section class="section petrol on-dark"><div class="wrap">
 <div class="section-head"><h2>Quatro materiais, cada um para um tipo de ar</h2><p class="lead">O material muda conforme a temperatura, a umidade e o que o ar carrega. Trabalhamos com os quatro.</p></div>
 {MATERIALS}
 </div></section>
-<section class="section"><div class="wrap split">
-<div class="prose"><h2>Como pedir um orçamento</h2><p>Quanto mais completa a descrição, mais precisa a resposta. Nosso formulário organiza as informações e abre a conversa no WhatsApp.</p><div class="actions"><a class="btn" href="{quote()}">Preencher pedido</a></div></div>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Como trabalhamos</h2><p class="lead">Quanto mais completa a descrição da obra, mais precisa a resposta.</p></div>
 {STEPS}
 </div></section>
-<section class="section mist"><div class="wrap split"><h2>Perguntas frequentes</h2>{faq(home_faq)}</div></section>
-{cta('Tem uma obra ou um sistema parado?', 'Conte o que você precisa. Respondemos com as perguntas certas para orçar.')}''')
+<section class="section mist"><div class="wrap split"><div class="stick"><h2>Perguntas frequentes</h2></div>{faq(home_faq)}</div></section>
+{cta('Tem uma obra ou um sistema parado?', 'Conte o que você precisa. O formulário organiza as informações e abre a conversa.')}''')
 
 # ---------- Serviços
 PAGES['/servicos/'] = dict(
     title='Serviços de Climatização, Dutos e Exaustão em Curitiba | Serra Branca',
     desc='Fabricação de dutos, ar-condicionado industrial, ventilação, exaustão e manutenção para empresas em Curitiba. Conheça cada serviço da Serra Branca.',
     body=head('Serviços para o ar da sua operação', 'Fabricamos dutos, instalamos sistemas de climatização e exaustão e fazemos a manutenção. Você pode contratar a obra completa ou só uma etapa.', [(None, 'Serviços')]) + f'''
-<section class="section"><div class="wrap"><h2 class="skip">Lista de serviços</h2>{ROWS}</div></section>
-<section class="section mist"><div class="wrap">
-<div class="section-head"><h2>Cada ambiente cobra uma coisa do ar</h2><p class="lead">O mesmo duto não serve para um estoque e para uma fritadeira. Veja o que pesa em cada caso.</p></div>
-<dl class="places">
-<div><dt>Galpões e centros de distribuição</dt><dd>Pé-direito alto e grandes vãos. O ar precisa chegar até onde as pessoas trabalham, e a montagem é feita em altura.</dd></div>
-<div><dt>Cozinhas profissionais</dt><dd>Calor, fumaça e gordura. A coifa e o duto precisam resistir à temperatura e permitir limpeza.</dd></div>
-<div><dt>Produção de alimentos</dt><dd>Vapor e higiene constante. O inox ajuda por resistir à umidade e ser fácil de limpar.</dd></div>
-<div><dt>Ambientes hospitalares</dt><dd>O ar faz parte do controle do ambiente. A instalação segue o que o projeto define para cada sala.</dd></div>
-<div><dt>Lojas e atacados</dt><dd>Conforto para o público com a rede de dutos aparente, integrada à estrutura do telhado.</dd></div>
-<div><dt>Indústrias</dt><dd>Calor de máquinas e renovação do ar. Climatização e exaustão precisam trabalhar juntas.</dd></div>
-</dl></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><h2>Escolha por onde começar</h2></div>{SOLUTIONS}</div></section>
+<section class="section mist"><div class="wrap split"><div class="prose stick"><h2>Cada ambiente cobra uma coisa do ar</h2><p>Veja o que pesa em cada caso antes de definir material e equipamento.</p></div>{APPLICATIONS}</div></section>
 {cta('Não sabe qual serviço pedir?', 'Descreva o problema: calor, fumaça, equipamento parado ou obra nova. Nós indicamos o caminho.')}''')
 
 
-def service(key, title, desc, h1, lead, pic, main, qs):
+def service(key, title, desc, h1, lead, pic, main, qs, send, final):
     url, name = SERV[key]
     others = ''.join(f'<li><a href="{u}">{n}</a></li>' for k, (u, n) in SERV.items() if k != key)
-    PAGES[url] = dict(title=title, desc=desc, ld=[service_ld(name, desc), faq_ld(qs)], body=head(h1, lead, [('/servicos/', 'Serviços'), (None, name)], pic) + main + f'''
-<section class="section mist"><div class="wrap split"><h2>Dúvidas comuns</h2>{faq(qs)}</div></section>
-<section class="section"><div class="wrap split"><h2>Outros serviços</h2><ul class="ticks" style="margin-top:0">{others}</ul></div></section>
-''' + cta('Vamos orçar a sua obra?', 'Preencha o pedido com as informações do local. Se tiver projeto ou fotos, envie na conversa.', key))
+    PAGES[url] = dict(key=key, title=title, desc=desc, ld=[service_ld(name, desc), faq_ld(qs)], body=head(h1, lead, [('/servicos/', 'Serviços'), (None, name)], pic) + main + f'''
+<section class="section petrol on-dark"><div class="wrap split"><div class="prose"><h2>{send[0]}</h2><p>{send[1]}</p><div class="actions"><a class="btn btn-amber" href="{quote(key)}">Solicitar orçamento</a></div></div><ul class="ticks">{''.join(f'<li>{x}</li>' for x in send[2])}</ul></div></section>
+<section class="section"><div class="wrap split"><div class="stick"><h2>Dúvidas comuns</h2></div>{faq(qs)}</div></section>
+<nav class="section-sm mist" aria-label="Outros serviços"><div class="wrap related"><h2>Outros serviços</h2><ul>{others}</ul></div></nav>
+''' + cta(*final, key))
 
 
 service('dutos', 'Fabricação e Instalação de Dutos em Curitiba | Serra Branca',
@@ -206,10 +250,13 @@ service('dutos', 'Fabricação e Instalação de Dutos em Curitiba | Serra Branc
 <ul class="ticks"><li>Redes de ar-condicionado central</li><li>Dutos de ventilação e renovação de ar</li><li>Dutos de exaustão</li><li>Montagem em altura, em galpões e telhados metálicos</li></ul></div>
 </div></section>
 <section class="section dark on-dark"><div class="wrap"><div class="section-head"><h2>Os materiais e onde cada um funciona melhor</h2></div>{MATERIALS}</div></section>
-<section class="section"><div class="wrap"><div class="section-head"><h2>Dutos que já fizemos</h2></div><ul class="works">{W['plataformas']}{W['interior']}{W['galpao']}</ul></div></section>''',
+<section class="section"><div class="wrap"><div class="section-head"><h2>Dutos que já fizemos</h2></div>{gallery('octogonais', 'interior', 'mezanino')}</div></section>''',
         [('Qual a diferença entre duto galvanizado e duto MPU?', 'O duto galvanizado é feito de chapa de aço e, em ar-condicionado, costuma receber isolamento térmico por fora. O MPU é um painel de espuma rígida com alumínio nas duas faces: é mais leve e já traz o isolamento.'),
          ('Por que usar dutos octogonais?', 'O formato se aproxima do redondo, mas é montado com painéis planos. Funciona bem em redes aparentes de galpões e lojas.'),
-         ('Vocês fabricam a partir de um projeto pronto?', 'Sim. Envie o projeto ou o desenho com as medidas e o material previsto. Se ainda não houver projeto, descreva o ambiente para avaliarmos.')])
+         ('Vocês fabricam a partir de um projeto pronto?', 'Sim. Envie o projeto ou o desenho com as medidas e o material previsto. Se ainda não houver projeto, descreva o ambiente para avaliarmos.')],
+        ('O que informar para orçar dutos', 'Com estes dados definimos material, quantidade e forma de montagem.',
+         ['Projeto ou desenho com medidas, se houver', 'O que vai passar pelo duto: ar-condicionado, ventilação ou exaustão', 'Altura de instalação e tipo de telhado ou forro', 'Trechos internos e externos', 'Cidade e prazo da obra']),
+        ('Precisa de dutos para a sua obra?', 'Envie o projeto ou descreva o ambiente. Orçamos a fabricação e a instalação.'))
 
 service('clima', 'Ar-Condicionado Industrial em Curitiba: Instalação HVAC | Serra Branca',
         'Instalação de ar-condicionado industrial e sistemas centrais HVAC em Curitiba para indústrias, galpões e comércio, com rede de dutos e manutenção.',
@@ -222,14 +269,13 @@ service('clima', 'Ar-Condicionado Industrial em Curitiba: Instalação HVAC | Se
 <p>Como também fabricamos os dutos, adaptamos a rede ao pé-direito, à estrutura do telhado e à posição das áreas de trabalho.</p>
 <ul class="ticks"><li>Instalação de sistemas centrais de ar-condicionado</li><li>Fabricação e montagem da rede de dutos</li><li>Integração com ventilação e exaustão</li><li>Manutenção e reparo dos equipamentos</li></ul></div>
 </div></section>
-<section class="section mist"><div class="wrap split">
-<div class="prose"><h2>O que levantar antes de orçar</h2><p>Estas informações definem o porte do sistema e evitam surpresa no meio da obra.</p></div>
-<ul class="ticks" style="margin-top:0"><li>Área e pé-direito do ambiente</li><li>Quantidade de pessoas e horário de funcionamento</li><li>Máquinas, fornos ou processos que geram calor</li><li>Tipo de telhado e incidência de sol</li><li>Equipamentos e dutos que já existem no local</li></ul>
-</div></section>
-<section class="section"><div class="wrap"><div class="section-head"><h2>Instalações do nosso portfólio</h2></div><ul class="works">{W['galpao']}{W['plataformas']}{W['hospital']}</ul></div></section>''',
+<section class="section mist"><div class="wrap"><div class="section-head"><h2>Instalações do nosso portfólio</h2></div>{gallery('galpao', 'plataformas', 'hospital')}</div></section>''',
         [('O que significa HVAC?', 'É a sigla em inglês para aquecimento, ventilação e ar-condicionado. Na prática, o termo cobre todo o sistema que trata e distribui o ar de um ambiente.'),
          ('Dá para climatizar um galpão em funcionamento?', 'Em muitos casos, sim, com a montagem dividida em etapas. Informe os horários e as áreas que não podem parar para planejarmos a execução.'),
-         ('Vocês aproveitam dutos ou equipamentos existentes?', 'Depende do estado e da capacidade do que está instalado. Envie fotos e, se possível, os dados das placas dos equipamentos para avaliarmos.')])
+         ('Vocês aproveitam dutos ou equipamentos existentes?', 'Depende do estado e da capacidade do que está instalado. Envie fotos e, se possível, os dados das placas dos equipamentos para avaliarmos.')],
+        ('O que informar para orçar a climatização', 'Estas informações definem o porte do sistema e evitam surpresa no meio da obra.',
+         ['Área e pé-direito do ambiente', 'Quantidade de pessoas e horário de funcionamento', 'Máquinas, fornos ou processos que geram calor', 'Tipo de telhado e incidência de sol', 'Equipamentos e dutos que já existem no local']),
+        ('Vai climatizar um galpão ou uma indústria?', 'Descreva o espaço e a operação. Avaliamos equipamento e dutos juntos.'))
 
 service('exaustao', 'Ventilação e Exaustão Industrial em Curitiba | Serra Branca',
         'Exaustão para cozinhas profissionais, áreas de produção e galpões em Curitiba. Coifas, dutos e ventilação com execução da Serra Branca.',
@@ -243,14 +289,17 @@ service('exaustao', 'Ventilação e Exaustão Industrial em Curitiba | Serra Bra
 <h3>Cozinhas profissionais</h3><p>Coifas em inox e dutos em chapa preta ou inox, para lidar com calor e gordura. A referência técnica nacional para esses sistemas é a ABNT NBR 14518.</p>
 <h3>Áreas de produção e galpões</h3><p>Redes para remover ar quente e renovar o ambiente, com dutos internos ou externos conforme o prédio.</p></div>
 </div></section>
-<section class="section mist"><div class="wrap"><div class="section-head"><h2>Exaustão em obras reais</h2></div><ul class="works tall">{W['linha']}{W['externo']}{W['cozinha']}</ul></div></section>
+<section class="section mist"><div class="wrap"><div class="section-head"><h2>Exaustão em obras reais</h2></div>{gallery('linha', 'cozinha', 'externo')}</div></section>
 <section class="section"><div class="wrap split">
 <figure class="photo">{img('hvac-ventilacao-exaustao', 'Ilustração de central de ventilação e exaustão industrial', 'oct', '(max-width:960px) 100vw, 540px')}<figcaption class="note">{ILU}</figcaption></figure>
 <div class="prose"><h2>Sinais de que a exaustão não dá conta</h2><ul class="ticks"><li>Fumaça ou vapor escapando pela lateral da coifa</li><li>Cheiro de gordura no salão ou em salas vizinhas</li><li>Portas difíceis de abrir com o exaustor ligado</li><li>Calor concentrado perto de fornos e máquinas</li><li>Gordura pingando das juntas do duto</li></ul></div>
 </div></section>''',
         [('Vocês instalam a coifa também?', 'Sim. Executamos o conjunto de exaustão, com a coifa e a rede de dutos.'),
          ('Que material usar no duto da cozinha?', 'Chapa preta ou aço inox, porque o duto recebe calor e gordura. A escolha depende do tipo de cocção, do trajeto do duto e das exigências do projeto.'),
-         ('O duto pode passar por fora do prédio?', 'Pode, e muitas vezes é a melhor saída quando não há espaço interno. Precisamos avaliar a fachada, a fixação e as regras do condomínio ou do município.')])
+         ('O duto pode passar por fora do prédio?', 'Pode, e muitas vezes é a melhor saída quando não há espaço interno. Precisamos avaliar a fachada, a fixação e as regras do condomínio ou do município.')],
+        ('O que informar para orçar a exaustão', 'Fotos do local ajudam a definir a coifa e o caminho do duto.',
+         ['Equipamentos que geram calor, fumaça ou gordura', 'Medidas da linha de cocção ou da área de produção', 'Caminho possível do duto até a saída de ar', 'Se já existe coifa, duto ou exaustor', 'Cidade e prazo da obra']),
+        ('Fumaça, calor ou gordura no ambiente?', 'Mande fotos e medidas. Avaliamos a coifa, o duto e a reposição de ar.'))
 
 service('manutencao', 'Manutenção de Ar-Condicionado Industrial em Curitiba | Serra Branca',
         'Manutenção e reparo de ar-condicionado, refrigeração e ventilação de uso comercial e industrial em Curitiba. Fale com a Serra Branca.',
@@ -270,19 +319,23 @@ service('manutencao', 'Manutenção de Ar-Condicionado Industrial em Curitiba | 
 </div></section>''',
         [('Vocês atendem equipamentos instalados por outra empresa?', 'Envie a marca, o modelo e fotos da instalação. Com isso confirmamos se podemos atender.'),
          ('O que é PMOC?', 'É o Plano de Manutenção, Operação e Controle, exigido pela Lei nº 13.589/2018 em edifícios de uso público e coletivo com ar climatizado. Ele organiza as rotinas de manutenção do sistema.'),
-         ('O que informar ao pedir manutenção?', 'A cidade, o tipo de equipamento, marca e modelo, o problema percebido e os horários em que a equipe pode acessar o local.')])
+         ('O que informar ao pedir manutenção?', 'A cidade, o tipo de equipamento, marca e modelo, o problema percebido e os horários em que a equipe pode acessar o local.')],
+        ('O que informar para pedir manutenção', 'Com a identificação do equipamento, a conversa já começa no ponto certo.',
+         ['Tipo, marca e modelo do equipamento', 'Fotos da instalação e da placa de identificação', 'O problema percebido e quando começou', 'Horários em que a equipe pode acessar o local', 'Cidade do atendimento']),
+        ('Seu sistema perdeu rendimento?', 'Envie o modelo e fotos do equipamento. Confirmamos se podemos atender.'))
 
 # ---------- Obras
 PAGES['/projetos/'] = dict(
     title='Obras de Dutos, Climatização e Exaustão em Curitiba | Serra Branca',
     desc='Fotos reais de obras da Serra Branca: dutos octogonais, redes em galpões, coifas em inox e instalação em ambiente hospitalar.',
     body=head('Obras da Serra Branca', 'Fotos reais do nosso portfólio: dutos fabricados por nós, redes em galpões, coifas em inox e instalação em ambiente hospitalar.', [(None, 'Obras')]) + f'''
-<section class="section"><div class="wrap"><div class="section-head"><h2>Dutos e redes em galpões</h2></div>
-<ul class="works">{W['plataformas']}{W['octogonais']}{W['galpao']}</ul></div></section>
-<section class="section mist"><div class="wrap"><div class="section-head"><h2>Subidas, trechos externos e linha de produção</h2></div>
-<ul class="works tall">{W['mezanino']}{W['externo']}{W['linha']}</ul></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><h2>Cozinha, fabricação e sala cirúrgica</h2></div>
-<ul class="works">{W['cozinha']}{W['interior']}{W['hospital']}</ul></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><h2>Galpões e atacado</h2><p>Redes de dutos montadas em altura, com a estrutura do telhado aparente.</p></div>
+{gallery('plataformas', 'galpao', 'mezanino')}</div></section>
+<section class="section dark on-dark"><div class="wrap"><div class="section-head"><h2>Cozinhas e ambiente hospitalar</h2><p>Coifas em inox para cocção e produção, e instalação em sala cirúrgica.</p></div>
+{gallery('cozinha', 'linha', 'hospital')}</div></section>
+<section class="section"><div class="wrap"><div class="section-head"><h2>Fabricação e trechos externos</h2><p>Dutos octogonais antes da montagem e conjunto instalado fora do prédio.</p></div>
+{gallery('octogonais', 'interior', 'externo')}</div></section>
+{case_studies()}
 {cta('Sua obra se parece com alguma destas?', 'Diga qual delas e conte o que muda no seu caso. É um bom começo para o orçamento.')}''')
 
 # ---------- Sobre
@@ -293,8 +346,8 @@ PAGES['/sobre/'] = dict(
 <section class="section"><div class="wrap split"><h2>Do corte da chapa à montagem em altura</h2>
 <div class="prose"><p>A Serra Branca Ar Condicionado foi fundada em Curitiba em 2018. O trabalho se concentra em dutos: fabricar cada peça na medida da obra e montar a rede no lugar.</p>
 <p>A partir daí, atendemos o sistema completo, com instalação de ar-condicionado central, ventilação, exaustão e manutenção. No nosso portfólio há galpões, atacados, cozinhas profissionais e ambiente hospitalar.</p></div></div></section>
-<section class="section mist"><div class="wrap"><div class="section-head"><h2>O que valorizamos no trabalho</h2></div>
-<dl class="places">
+<section class="section mist"><div class="wrap split"><div class="stick"><h2>O que valorizamos no trabalho</h2></div>
+<dl class="rows">
 <div><dt>Responsabilidade técnica</dt><dd>O material e a solução são definidos pelo uso do ambiente e pelo que o projeto pede.</dd></div>
 <div><dt>Prazo cumprido</dt><dd>Obra tem sequência. Atraso no duto atrasa o forro, a elétrica e a abertura do negócio.</dd></div>
 <div><dt>Conversa direta</dt><dd>Você fala com quem conhece o serviço e recebe resposta clara sobre o que dá e o que não dá para fazer.</dd></div>
@@ -310,24 +363,28 @@ PAGES['/contato/'] = dict(
     nofloat=True,
     body=head('Peça seu orçamento', 'Preencha o que souber. O formulário organiza as informações e abre o WhatsApp com a mensagem pronta para você revisar e enviar.', [(None, 'Contato')]) + f'''
 <section class="section" id="orcamento"><div class="wrap contact-grid">
-<div><h2 style="margin-bottom:28px">Sobre a obra</h2>
 <form class="form" data-quote data-email="{EMAIL}" action="https://wa.me/{PHONE}" method="get" target="_blank">
-<div><label for="nome">Seu nome</label><input id="nome" data-label="Nome" autocomplete="name" required></div>
-<div><label for="empresa">Empresa <span class="opt">(opcional)</span></label><input id="empresa" data-label="Empresa" autocomplete="organization"></div>
+<fieldset><legend>Sobre a obra</legend>
 <div><label for="servico">Serviço</label><select id="servico" data-label="Serviço" required><option value="">Selecione</option>{opts}<option>Ainda não sei</option></select></div>
+<div><label for="ambiente">Tipo de ambiente</label><select id="ambiente" data-label="Ambiente" required><option value="">Selecione</option><option>Indústria</option><option>Galpão ou centro de distribuição</option><option>Cozinha profissional</option><option>Loja ou atacado</option><option>Ambiente hospitalar</option><option>Escritório ou prédio comercial</option><option>Outro</option></select></div>
+<div class="full"><label for="detalhes">O que precisa ser feito</label><textarea id="detalhes" name="text" data-label="Detalhes" required aria-describedby="dica-detalhes"></textarea><p class="hint" id="dica-detalhes">Medidas, pé-direito, prazo e se já existe projeto. Ex.: galpão de 800 m², pé-direito de 9 m, rede de dutos nova.</p></div>
+</fieldset>
+<fieldset><legend>Seus dados</legend>
+<div><label for="nome">Nome</label><input id="nome" data-label="Nome" autocomplete="name" required></div>
+<div><label for="empresa">Empresa <span class="opt">(opcional)</span></label><input id="empresa" data-label="Empresa" autocomplete="organization"></div>
 <div><label for="cidade">Cidade da obra</label><input id="cidade" data-label="Cidade" autocomplete="address-level2" required></div>
-<div class="full"><label for="ambiente">Tipo de ambiente</label><select id="ambiente" data-label="Ambiente" required><option value="">Selecione</option><option>Galpão ou centro de distribuição</option><option>Indústria</option><option>Cozinha profissional</option><option>Loja ou atacado</option><option>Ambiente hospitalar</option><option>Escritório ou prédio comercial</option><option>Outro</option></select></div>
-<div class="full"><label for="detalhes">O que precisa ser feito</label><textarea id="detalhes" name="text" data-label="Detalhes" required placeholder="Ex.: galpão de 800 m², pé-direito de 9 m, rede de dutos nova. Temos o projeto."></textarea></div>
-<div class="full"><div class="actions"><button class="btn" type="submit" value="whatsapp">Abrir no WhatsApp</button><button class="btn btn-line" type="submit" value="email">Enviar por e-mail</button></div>
-<p class="note">Este site não guarda seus dados. Você revisa a mensagem antes de enviar e pode anexar fotos e desenhos na conversa.</p></div>
-</form></div>
-<aside><h2 style="margin-bottom:28px">Contato direto</h2><div class="direct">
+<div><label for="telefone">Telefone <span class="opt">(opcional)</span></label><input id="telefone" type="tel" data-label="Telefone" autocomplete="tel"></div>
+</fieldset>
+<div class="actions"><button class="btn btn-amber" type="submit" value="whatsapp">Abrir no WhatsApp</button><button class="btn btn-line" type="submit" value="email">Abrir no meu e-mail</button></div>
+<p class="note">O pedido só chega à Serra Branca depois que você tocar em enviar no WhatsApp ou no e-mail. Fotos e desenhos podem ser anexados na conversa. Este site não guarda seus dados.</p>
+</form>
+<aside class="stick"><h2>Contato direto</h2><div class="direct">
 <div><h3>WhatsApp</h3><a href="{WA}" {EXT}>(11) 94855-3404</a></div>
 <div><h3>E-mail</h3><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <div><h3>Onde estamos</h3><p>Cidade Industrial de Curitiba, Paraná</p></div>
 </div></aside>
 </div></section>
-<section class="section mist"><div class="wrap split"><h2>O que acontece depois</h2>{STEPS}</div></section>''')
+<section class="section dark on-dark"><div class="wrap"><div class="section-head"><h2>O que acontece depois</h2></div>{STEPS}</div></section>''')
 
 # ---------- 404
 PAGES['/404.html'] = dict(title='Página não encontrada | Serra Branca Ar Condicionado', desc='A página que você procura não existe ou mudou de endereço.', noindex=True,
@@ -337,11 +394,16 @@ PAGES['/404.html'] = dict(title='Página não encontrada | Serra Branca Ar Condi
 
 def render(path, p):
     nav = ''.join(f'<a href="{u}"{" aria-current=page" if path.startswith(u) else ""}>{t}</a>' for u, t in NAV).replace('=page', '="page"')
-    ld = ''.join(f'\n<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in p.get('ld', []))
+    trail = [('/', 'Início')] + {u: [(u, n)] for u, n in NAV}.get(path, [])
+    if p.get('key'):
+        trail = [('/', 'Início'), ('/servicos/', 'Serviços'), SERV[p['key']]]
+    crumbs = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': n, 'item': DOMAIN + u} for i, (u, n) in enumerate(trail, 1)]}] if len(trail) > 1 else []
+    ld = ''.join(f'\n<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in p.get('ld', []) + crumbs)
     robots = 'noindex' if p.get('noindex') else 'index,follow,max-image-preview:large'
     t, d = escape(p['title'], quote=True), escape(p['desc'], quote=True)
     serv = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in SERV.values())
-    flt = '' if p.get('nofloat') else f'\n<div class="dock"><a class="dock-quote" href="{quote()}">Pedir orçamento</a><a class="dock-wa" href="{WA}" {EXT}>WhatsApp</a></div>'
+    flt = '' if p.get('nofloat') else f'\n<div class="dock"><a class="dock-quote" href="{quote(p.get("key", ""))}">Solicitar orçamento</a><a class="dock-wa" href="{WA}" {EXT}>WhatsApp</a></div>'
     font = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap'
     logo = img('logo-serra-branca', 'Serra Branca Ar Condicionado').replace('loading="lazy" ', '')
     return f'''<!DOCTYPE html>
@@ -352,7 +414,7 @@ def render(path, p):
 <title>{t}</title>
 <meta name="description" content="{d}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#0b2530">
+<meta name="theme-color" content="#0D2733">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Serra Branca Ar Condicionado">
@@ -364,18 +426,18 @@ def render(path, p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{font}">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/script.js?v=5" defer></script>{ld}
+<script src="/assets/script.js?v=7" defer></script>{ld}
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="Serra Branca, página inicial">{logo}</a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
-<nav class="nav" id="menu" aria-label="Menu principal" data-menu>{nav}<a class="btn" href="{quote()}">Pedir orçamento</a></nav>
+<nav class="nav" id="menu" aria-label="Menu principal" data-menu>{nav}<a class="btn btn-amber" href="{quote()}">Solicitar orçamento</a></nav>
 </div></header>
-<main id="conteudo">
+<main id="conteudo" tabindex="-1">
 {p['body']}
 </main>
 <footer class="footer"><div class="wrap">
