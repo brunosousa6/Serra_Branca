@@ -41,7 +41,7 @@ for path in paths:
             if schema.get('@type') != 'HVACBusiness':
                 return match.group(0)
             schema['url'] = base + '/'
-            schema['image'] = base + '/assets/img/hvac-industrial-hero.webp'
+            schema['image'] = base + '/assets/img/og-serra-branca.jpg'
             schema['logo'] = base + '/assets/img/logo-serra-branca.webp'
             return match.group(1) + json.dumps(schema, ensure_ascii=False) + match.group(3)
         content = re.sub(
