@@ -9,10 +9,18 @@
     };
     toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', (e) => {
+      if (menu.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); toggle.focus(); }
     });
   }
+
+  // Cabeçalho compacto depois que a página rola.
+  const onScroll = () => document.documentElement.classList.toggle('scrolled', scrollY > 80);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // Pedido de orçamento: monta a mensagem no navegador. Nada é enviado a servidores deste site.
   const form = document.querySelector('[data-quote]');
