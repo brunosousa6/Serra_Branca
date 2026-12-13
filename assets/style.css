@@ -271,6 +271,7 @@ h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
   .contact-grid aside{margin-inline:-20px;padding:28px 20px}
 
   /* Barra fixa de contato */
+  html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   .dock{inset:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#fff;border-top:1px solid var(--steel)}
   .dock a,.dock .dock-quote{display:flex;min-height:48px;padding:8px clamp(10px,4.4vw,26px);white-space:nowrap;box-shadow:none}
   .dock .dock-quote{background:var(--amber);color:var(--ink)}
