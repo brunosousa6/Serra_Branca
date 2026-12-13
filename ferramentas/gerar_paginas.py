@@ -426,9 +426,9 @@ def render(path, p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{font}">
-<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/script.js?v=7" defer></script>{ld}
+<script src="/assets/script.js?v=8" defer></script>{ld}
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
