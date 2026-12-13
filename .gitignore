@@ -29,3 +29,8 @@ node_modules/
 *.pem
 *.key
 credentials*.json
+
+# Pacotes recebidos (as versões usadas no site já estão em assets/img)
+assets/img/*.zip
+assets/img/SerraBranca_Assets_*/
+assets/img/Paisagem*.png
