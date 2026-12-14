@@ -12,6 +12,7 @@ PHONE = '5511948553404'
 EMAIL = 'diego.serrabrancaar@gmail.com'
 WA = f'https://wa.me/{PHONE}?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Serra%20Branca%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.'
 HERO = 'hvac-industrial-hero-v2'  # fallback até a homologação: 'hvac-industrial-hero'
+GOOGLE = '7tDn2fbYDIyExkpKwB7sJRWCzqsfD7NCMCU3JIiOqaw'  # Search Console: não remover, mantém a propriedade verificada
 EXT = 'target="_blank" rel="noopener noreferrer"'
 
 SERV = {
@@ -401,6 +402,7 @@ def render(path, p):
         {'@type': 'ListItem', 'position': i, 'name': n, 'item': DOMAIN + u} for i, (u, n) in enumerate(trail, 1)]}] if len(trail) > 1 else []
     ld = ''.join(f'\n<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in p.get('ld', []) + crumbs)
     robots = 'noindex' if p.get('noindex') else 'index,follow,max-image-preview:large'
+    google = f'\n<meta name="google-site-verification" content="{GOOGLE}">' if path == '/' else ''
     t, d = escape(p['title'], quote=True), escape(p['desc'], quote=True)
     serv = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in SERV.values())
     flt = '' if p.get('nofloat') else f'\n<div class="dock"><a class="dock-quote" href="{quote(p.get("key", ""))}">Solicitar orçamento</a><a class="dock-wa" href="{WA}" {EXT}>WhatsApp</a></div>'
@@ -413,7 +415,7 @@ def render(path, p):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{t}</title>
 <meta name="description" content="{d}">
-<meta name="robots" content="{robots}">
+<meta name="robots" content="{robots}">{google}
 <meta name="theme-color" content="#0D2733">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
